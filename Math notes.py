@@ -15,7 +15,7 @@ print("Hello World!")   # print hello world
 # modulus(%)
 # Floor division operator(//)
 
-# Checking data types
+# data types
 
 # Int
 # Float
