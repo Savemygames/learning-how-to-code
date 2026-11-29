@@ -2,7 +2,7 @@
 # Introduction
 # Day 1 - 30DaysOfPython Challenge
 
-print("Hello World!")   # print hello world
+print("Hello Python!")   # print hello world
 
 # addition(+)
 # subtraction(-)
