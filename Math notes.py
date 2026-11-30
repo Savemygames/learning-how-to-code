@@ -14,13 +14,3 @@ print("Hello Python!")   # print hello world
 # exponential(**)
 # modulus(%)
 # Floor division operator(//)
-
-# data types
-
-# Int
-# Float
-# Complex
-# String 
-# List
-# Dictionary
-# Tuple
