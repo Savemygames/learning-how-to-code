@@ -14,6 +14,10 @@ while True:
         os.system('cls' if os.name == 'nt' else 'clear')
         print(f"{bot_name}: Cleaning up...")
         print(f"{bot_name}: Cleaned up...")
+    elif user_input in ["say"]:
+        print(f"{bot_name}: Sure! Please provide a message to say.")
+        message = str(input("Message: "))
+        print(f"{bot_name}: {message}")
     elif user_input in ["add" , "+"]:
         print(f"{bot_name}: Sure! Please provide two numbers to add.")
         try:
