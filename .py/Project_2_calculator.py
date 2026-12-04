@@ -1,12 +1,27 @@
-import tkinter as tk
 
+def add() -> float | int | None:
+    num1 = input("Enter the first number: ")
+    num2 = input("Enter the second number: ")
+    if num1.find(".") != -1 and num2.find(".") != -1:
+        try:
+             return float(num1) + float(num2)
+        except ValueError:
+            return None
+    elif not num1.find(".") != -1 and not num2.find(".") != -1:
+        try:
+            return int(num1) + int(num2)
+        except ValueError:
+            return None
+    if num1.find(".") != -1 and not num2.find(".") != -1:
+            try:
+                return float(num1) + int(num2)
+            except ValueError:
+                return None
+    else:
+        try:
+            return int(num1) + float(num2)
+        except ValueError:
+            return None
 
-def add(A = int(float(input("Enter the first number: "))) , B = int(float(input("Enter the second number: ")))):
-    if not isinstance(A, (int, float)) or not isinstance(B, (int, float)):
-        print("Please enter two numbers.")
-    try:
-        return A + B
-    except ValueError as e:
-        print(f"Error occurred: {e}")
-
-print(f"The sum of the two numbers is: {add()}")
+for num in range(100):
+    print(num)
