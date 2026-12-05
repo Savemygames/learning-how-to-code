@@ -1,4 +1,5 @@
 
+
 def add() -> float | int | None:
     num1 = input("Enter the first number: ")
     num2 = input("Enter the second number: ")
@@ -22,6 +23,3 @@ def add() -> float | int | None:
             return int(num1) + float(num2)
         except ValueError:
             return None
-
-for num in range(100):
-    print(num)
