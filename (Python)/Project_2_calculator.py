@@ -12,4 +12,4 @@ def find_numbers(text :str):
 
     return number_list
 
-print(find_numbers("1 2"))
+print(find_numbers("19999 2"))
