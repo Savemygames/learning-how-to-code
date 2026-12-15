@@ -20,10 +20,3 @@ print("Hello Python!")   # print hello world
 # Greater than or equal to(>=)
 # Less than or equal to(<=)
 # Not equal to(!=)
-
-a , b = 10 ,"15"
-
-try:
-    print(a + b)
-except TypeError as e:
-    print(f"Please change b to an integer or a float to be able to add them. Error: {e}")
