@@ -4,6 +4,7 @@ while True:
     operators:dict = {
       "**" : lambda x,y :x**y,
       "*"  : lambda x,y :x*y,
+      "/"  : lambda x,y :x/y,
       "+"  : lambda x,y :x+y,
       "-"  : lambda x,y :x-y
     }
@@ -12,7 +13,7 @@ while True:
 
     new_num1:int | float
     new_num2: int | float 
-
+    
     if num1.find(".") > -1:
         try:
             new_num1 = float(num1)
@@ -35,8 +36,8 @@ while True:
         except:
             break
 
-    if operation in ["*" , "/" , "+" , "-"]:
+    if operation in ["**", "*" , "/" , "+" , "-"]:
         try:
-            print(operators[operation](new_num1 , new_num2))
+            print(operators[operation](new_num1 , new_num2) , f" equation {new_num1} {operation} {new_num2}")
         except:
             break
