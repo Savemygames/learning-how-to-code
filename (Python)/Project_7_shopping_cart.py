@@ -47,7 +47,9 @@ while True:
             print(f"Removing {wanted_item} from final answer. ")
             wanted_item_keys.remove(wanted_item)
             continue
-        
+
+    wanted_item_keys = [item_name.capitalize() for item_name in wanted_item_keys]
+    
     total_cost :float = round(sum(wanted_item_values) , 2)
 
     change :float = round(money - total_cost , 2)
@@ -57,7 +59,7 @@ while True:
         print("No items have been bought. ")
     elif change >= 0:
         print(" ")
-        print(f"You have bought an {[item_name.capitalize() for item_name in wanted_item_keys]}. Your current balance is ${change}. The total cost is ${total_cost}. ")
+        print(f"You have bought an {wanted_item_keys}. Your current balance is ${change}. The total cost is ${total_cost}. ")
     elif change < 0:
         print(" ")
-        print(f"You need ${round(total_cost - money , 2)} more to buy {[item_name.capitalize() for item_name in wanted_item_keys]}.")
+        print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}.")
