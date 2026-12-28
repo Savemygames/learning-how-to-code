@@ -21,7 +21,7 @@ while True:
 
     if any(x.capitalize() in ["Leave" , "Quit" , "Close"] for x in cart):
         print(" ")
-        print("You have closed the program.")
+        print("Closing.. program.")
         break
 
     elif any((x.capitalize()) in ["Get_all" , "Buy_all" , "Buy_everything"] for x in cart ):
@@ -63,4 +63,15 @@ while True:
     elif change < 0:
         print(" ")
         print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}.")
-        
+
+    print(" ")
+
+    choice :str = input("Do you want to keep playing or close the program: ").capitalize()
+
+    if choice in ["Yes i want to keep playing." , "Yes keep playing." , "Yes keep playing."]:
+        print("Restarting.. program. ")
+        continue
+
+    elif choice in ["No i want to close the program." , "No i want to leave the program." , "No please close the program."]:
+        print("Closing.. program. ")
+        break
