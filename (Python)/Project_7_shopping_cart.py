@@ -1,4 +1,4 @@
-import time as time
+
 while True:
 
     start = time.perf_counter()
@@ -64,7 +64,3 @@ while True:
     elif change < 0:
         print(" ")
         print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}. ")
-
-    end = time.perf_counter()
-
-    print(end - start)
