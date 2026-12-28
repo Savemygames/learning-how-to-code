@@ -1,6 +1,5 @@
 
 # Introduction
-# Day 1 - 30DaysOfPython Challenge
 
 print("Hello Python!")   # print hello world
 
@@ -20,3 +19,5 @@ print("Hello Python!")   # print hello world
 # Greater than or equal to(>=)
 # Less than or equal to(<=)
 # Not equal to(!=)
+
+#My Course. : https://www.youtube.com/watch?v=ix9cRaBkVe0&t=10448s
