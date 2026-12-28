@@ -1,7 +1,4 @@
-import time as time
 while True:
-
-    start = time.perf_counter()
 
     items :dict = {
         "Apple" : 2.2,
@@ -44,11 +41,11 @@ while True:
 
     for wanted_item in cart:
         try:
-            wanted_item_keys.append(wanted_item.capitalize())
+            wanted_item_keys.append(wanted_item)
             wanted_item_values.append(items[wanted_item.capitalize()])
         except KeyError:
             print(f"Removing {wanted_item} from final answer. ")
-            wanted_item_keys.remove(wanted_item.capitalize())
+            wanted_item_keys.remove(wanted_item)
             continue
         
     total_cost :float = round(sum(wanted_item_values) , 2)
@@ -63,8 +60,4 @@ while True:
         print(f"You have bought an {[item_name.capitalize() for item_name in wanted_item_keys]}. Your current balance is ${change}. The total cost is ${total_cost}. ")
     elif change < 0:
         print(" ")
-        print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}. ")
-
-    end = time.perf_counter()
-
-    print(end - start)
+        print(f"You need ${round(total_cost - money , 2)} more to buy {[item_name.capitalize() for item_name in wanted_item_keys]}.")
