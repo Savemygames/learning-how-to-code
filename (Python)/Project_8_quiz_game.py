@@ -1,13 +1,17 @@
 while True:
     questions :tuple[str] = (
         "Name a real programing language. " , 
-        "What are variables used for in Python. ")
+        "What are variables used for in Python. ",
+        "Which programing language is not interpreted. " ,
+        "What is the must poplaur programing language. ")
 
     options :tuple = (
-        ("A. fastgo. " , "B. goolang+++. " , "C. rule++" , "D. Python") , 
-        ("A. Variables are used to store data in a program or app. " , "B. Variables are used to remove data from a program or app" , "C. Variables are useless" , "D. Variables are to used to speed up apps and programs"))
+        ("A. Fastgo. " , "B. Goolang+++. " , "C. Rule++" , "D. Python") , 
+        ("A. Variables are used to store data in a program or app. " , "B. Variables are used to remove data from a program or app" , "C. Variables are useless" , "D. Variables are to used to speed up apps and programs"),
+        ("A. Python" , "B JavaScript" , "C. C++" , "D. PHP"),
+        ("A. C++" , "B. Python" , "C. C#" , "D. Rust"))
 
-    answers :tuple = ("D" , "A")
+    answers :tuple = ("D" , "A" , "C" , "B")
 
     Incorrect_answers :list[str] = []
     correct_answers :list[str] = []
@@ -34,7 +38,7 @@ while True:
             score += 1
             correct_answers.append(guess)
             print()
-            print(F"You are correct {answers[question_number]} was the right answer.")
+            print(F"You are correct {answers[question_number]} was the right answer. ")
         elif guess != answers[question_number]:
             Incorrect_answers.append(guess)
             print()
@@ -63,7 +67,7 @@ while True:
 
     print()
 
-    choice :str = input("Do you want to keep playing or close the program. To keep playing type play or press enter. To stop playing type close.").capitalize()
+    choice :str = input("Do you want to keep playing or close the program. To keep playing type play or press enter. To stop playing type close. ").capitalize()
 
     print()
     
