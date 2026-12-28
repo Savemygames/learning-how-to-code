@@ -9,7 +9,7 @@ while True:
                      "Bow" : 9.99 }
 
     print(" ")
-    money :float  = float(input("Enter a amount of money to use: "))
+    money :float  = float(input("Enter a amount of money to use: $"))
 
     
     print(" ")
@@ -30,26 +30,27 @@ while True:
 
     wanted_item_keys :list[str] = []
 
-    for wanted_item in cart:
-        if any(cart.count(name) <= 1 for name in cart ):
-             Uppcase :str = wanted_item.capitalize()
-             wanted_item_values.append(items[Uppcase])
-             wanted_item_keys.append(Uppcase)  
-        else:
-            print(" ")
-            print(f"You have can only one {wanted_item} when shopping. ")
-            continue
-    
-    total :float = round(sum(wanted_item_values) , 2)
+    cart = list[str](dict.fromkeys(cart))
 
-    change :float = round(money - total , 2)
+    for wanted_item in cart:
+        try:
+            wanted_item_keys.append(wanted_item)
+            wanted_item_values.append(items[wanted_item.capitalize()])
+        except KeyError:
+            print(f"{wanted_item} is not in items.")
+            wanted_item_keys.remove(wanted_item)
+            continue
+        
+    total_cost :float = round(sum(wanted_item_values) , 2)
+
+    change :float = round(money - total_cost , 2)
 
     if len(wanted_item_values) == 0:
         print(" ")
         print("No items have been bought. ")
     elif change >= 0:
         print(" ")
-        print(f"You have bought {wanted_item_keys} items your current balance is ${change}. ")
+        print(f"You have bought a {wanted_item_keys}. Your current balance is ${change}. The total cost is {total_cost}")
     elif change < 0:
         print(" ")
-        print(f"You need ${round(total - money , 2)} more to buy {wanted_item_keys}. ")
+        print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}. ")
