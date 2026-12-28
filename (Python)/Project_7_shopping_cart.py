@@ -1,12 +1,13 @@
 
 while True:
     
-    items :dict = {"Apple" : 2.2,
-                   "Pear" : 3.9,
-                   "Orange" : 6.58,
-                    "Water" : 1.99,
-                    "Sword" : 10.99,
-                     "Bow" : 9.99 }
+    items :dict = {
+        "Apple" : 2.2,
+        "Pear" : 3.9,
+        "Orange" : 6.58,
+        "Water" : 1.99,
+        "Sword" : 10.99,
+        "Bow" : 9.99 }
 
     print(" ")
     money :float  = float(input("Enter a amount of money to use: $"))
@@ -20,7 +21,7 @@ while True:
         print("You have closed the program.")
         break
 
-    elif any(x.capitalize() in ["All" , "Buy_all" , "Buy_everything"] for x in cart):
+    elif any((x.capitalize()) in ["Get_all" , "Buy_all" , "Buy_everything"] for x in cart ):
         print(" ")
         print(f"You have bought {list[str](items.keys())} current balance is ${money}. ")
 
@@ -50,7 +51,7 @@ while True:
         print("No items have been bought. ")
     elif change >= 0:
         print(" ")
-        print(f"You have bought a {wanted_item_keys}. Your current balance is ${change}. The total cost is {total_cost}")
+        print(f"You have bought a {wanted_item_keys}. Your current balance is ${change}. The total cost is ${total_cost}")
     elif change < 0:
         print(" ")
         print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}. ")
