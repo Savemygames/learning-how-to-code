@@ -1,6 +1,8 @@
-
+import time as time
 while True:
-    
+
+    start = time.perf_counter()
+
     items :dict = {
         "Apple" : 2.2,
         "Pear" : 3.9,
@@ -10,8 +12,12 @@ while True:
         "Bow" : 9.99 }
 
     print(" ")
-    money :float  = float(input("Enter a amount of money to use: $"))
 
+    try:
+        money :float  = float(input("Enter a amount of money to use: $"))
+    except ValueError:
+        print("invaild number")
+        continue
     
     print(" ")
     cart :list[str] = input(f"Enter the items you want to buy. Available items are ({items}): ").split(" ")
@@ -23,7 +29,7 @@ while True:
 
     elif any((x.capitalize()) in ["Get_all" , "Buy_all" , "Buy_everything"] for x in cart ):
         print(" ")
-        print(f"You have bought {list[str](items.keys())} current balance is ${money}. ")
+        print(f"You have bought an {list[str](items.keys())} current balance is ${money}. ")
 
         continue
 
@@ -31,15 +37,18 @@ while True:
 
     wanted_item_keys :list[str] = []
 
+    print(" ")
+    print("Removing duplicates from cart")
+
     cart = list[str](dict.fromkeys(cart))
 
     for wanted_item in cart:
         try:
-            wanted_item_keys.append(wanted_item)
+            wanted_item_keys.append(wanted_item.capitalize())
             wanted_item_values.append(items[wanted_item.capitalize()])
         except KeyError:
-            print(f"{wanted_item} is not in items.")
-            wanted_item_keys.remove(wanted_item)
+            print(f"Removing {wanted_item} from final answer. ")
+            wanted_item_keys.remove(wanted_item.capitalize())
             continue
         
     total_cost :float = round(sum(wanted_item_values) , 2)
@@ -51,7 +60,11 @@ while True:
         print("No items have been bought. ")
     elif change >= 0:
         print(" ")
-        print(f"You have bought a {wanted_item_keys}. Your current balance is ${change}. The total cost is ${total_cost}")
+        print(f"You have bought an {[item_name.capitalize() for item_name in wanted_item_keys]}. Your current balance is ${change}. The total cost is ${total_cost}. ")
     elif change < 0:
         print(" ")
         print(f"You need ${round(total_cost - money , 2)} more to buy {wanted_item_keys}. ")
+
+    end = time.perf_counter()
+
+    print(end - start)
