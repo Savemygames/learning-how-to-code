@@ -18,13 +18,16 @@ while True:
 
     for question in questions:
         print()
+
         print(question)
         print()
+
 
         for option in options[question_number]:
             print(option)
 
         print()
+
         guess = input("Enter (A , B , C , D): ").upper()
 
         if guess == answers[question_number]:
@@ -57,13 +60,17 @@ while True:
 
             print(F"Your score was {int(round(score / len(questions) * 100 , 2))}% ")
 
-    choice :str = input("Do you want to keep playing or close the program (Type play: to keep playing or close: to stop playing. ): ").capitalize()
 
     print()
 
-    if choice == "Play":
+    choice :str = input("Do you want to keep playing or close the program. To keep playing type play or press enter. To stop playing type close.").capitalize()
+
+    print()
+    
+    if choice == "Play" or choice == "":
         print("Restarting.. program. ")
         continue
     elif choice == "Close":
         print("Closing.. program. ")
         break
+    

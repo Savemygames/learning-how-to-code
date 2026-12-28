@@ -66,9 +66,9 @@ while True:
 
     print(" ")
 
-    choice :str = input("Do you want to keep playing or close the program: ").capitalize()
+    choice :str = input("Do you want to keep playing or close the program. To keep playing type play or press enter. To stop playing type close.").capitalize()
 
-    if choice in ["Yes i want to keep playing." , "Yes keep playing." , "Yes keep playing."]:
+    if choice in ["Yes i want to keep playing." , "Yes keep playing." , "Yes keep playing."] or choice == "":
         print("Restarting.. program. ")
         continue
 
