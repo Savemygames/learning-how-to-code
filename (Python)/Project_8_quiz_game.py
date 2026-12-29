@@ -24,8 +24,6 @@ while True:
         print()
 
         print(question)
-        print()
-
 
         for option in options[question_number]:
             print(option)
@@ -77,4 +75,6 @@ while True:
     elif choice == "Close":
         print("Closing.. program. ")
         break
+
+
     
