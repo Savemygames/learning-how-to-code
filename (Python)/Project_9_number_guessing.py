@@ -12,7 +12,7 @@ corrent_answers :int = 0
 
 guesses :int = 0
 
-shotcuts :list[str] = ["correct" , "close" , "skip"]
+shotcuts :list[str] = ["Give_correct_answer." , "Give_incorrect_answer.", "Close." , "Skip."]
 while is_running:
 
     random_number_range = random.randint(lowest_number , highest_number)
@@ -39,13 +39,19 @@ while is_running:
         guesses += 1
         print()
         print(f"Your guess was correct. Your guess was {random_number_range}. You have {incorrent_answers} incorrent_answers. And {corrent_answers} corrent_answers")
-
+        
     elif guess in shotcuts[1]:
+        guesses += 1
+        incorrent_answers += 1
+        print()
+        print(f"Incorrent the corrent answer was {random_number_range}. You have {incorrent_answers} incorrent_answers. And {corrent_answers} corrent_answers. ")
+
+    elif guess in shotcuts[2]:
         print()
         print("Closing.. program. ")
         is_running = False
 
-    elif guess in shotcuts[2]:
+    elif guess in shotcuts[3]:
         print()
         print("Skipped question. ")
         continue
