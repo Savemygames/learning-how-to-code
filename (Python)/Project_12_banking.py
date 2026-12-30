@@ -10,7 +10,7 @@ while is_ruuning:
     def deposit() -> float:
         try:
             print()
-            amount :float = float(input("Enter a amount to deposit. "))
+            amount :float = float(input("Enter a amount to deposit. $"))
         except ValueError:
             print()
             print("Invaild number.")
@@ -30,7 +30,7 @@ while is_ruuning:
     def withdraw() -> float:
         try:
             print()
-            amount :float = float(input("Enter a amount to withdraw. "))
+            amount :float = float(input("Enter a amount to withdraw. $"))
         except ValueError:
             print()
             print("Invaild number.")
@@ -59,10 +59,10 @@ while is_ruuning:
         print(show_balance())
 
     elif option == "Deposit":
-        balance = balance + deposit()
+        balance += deposit()
 
     elif option == "Withdraw":
-        balance = balance - withdraw()
+        balance -= withdraw()
 
     elif option == "Leave":
         print()
