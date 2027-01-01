@@ -80,16 +80,16 @@ def main():
             print(f"You are not right {guess} is not in the word to guess. \n")
 
         if "_" not in answer_string:
-             print("You win!!.")
              print("******************************* \n")
-             print(" ".join(word_to_guess))
+             print("You win!!.")
+             print(f"The word was {" ".join(word_to_guess).capitalize()}")
              is_runing = False
              print()
              print("*******************************")
         elif hangman_state >= 5:
             print("******************************* \n")
             print("You lost.")
-            print(f"The word was {" ".join(word_to_guess)}")
+            print(f"The word was {" ".join(word_to_guess).capitalize()}")
             is_runing = False
             print()
             print("*******************************")
