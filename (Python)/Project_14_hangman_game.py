@@ -61,13 +61,15 @@ def main():
         print("*******************************")
 
         print()
-        guess:str = input("Enter a letter to guess: ")
+        guess:str = input("Enter a letter to guess: ").lower()
         print()
 
         if guess.isdigit():
             print("You can only enter letters. \n")
+            continue
         elif len(guess) > 1:
             print("You can only enter one letter at a time. \n")
+            continue
         
         if guess in word_to_guess and guess not in answer_string and guess not in ["", " "]:
             print(f"You are right {guess} is in the word to guess. \n")
