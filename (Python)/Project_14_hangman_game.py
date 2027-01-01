@@ -1,4 +1,3 @@
-import wordlist as wordlist
 import random as random
 
 def main():
